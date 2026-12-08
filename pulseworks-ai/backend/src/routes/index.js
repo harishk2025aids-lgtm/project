@@ -4,6 +4,7 @@ import * as auth from '../controllers/authController.js';
 import * as tasks from '../controllers/taskController.js';
 import * as users from '../controllers/userController.js';
 import * as ai from '../controllers/aiController.js';
+import * as dashboard from '../controllers/dashboardController.js';
 import * as uploads from '../controllers/uploadController.js';
 import { auth as protect, requireAdmin } from '../middleware/auth.js';
 import { upload } from '../middleware/upload.js';
@@ -18,6 +19,9 @@ router.post('/auth/register', loginLimiter, auth.register);
 router.post('/auth/login', loginLimiter, auth.login);
 router.post('/auth/logout', protect, auth.logout);
 router.get('/auth/me', protect, auth.me);
+
+router.get('/dashboard', protect, dashboard.getDashboard);
+router.get('/analytics', protect, dashboard.getAnalytics);
 
 router.get('/users', protect, users.listUsers);
 router.patch('/users/:id', protect, requireAdmin, users.updateUser);
